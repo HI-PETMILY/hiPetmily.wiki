@@ -214,7 +214,11 @@ if(document.getElementById("review_detail_button")) {
 <summary>이미지</summary>
 <div markdown="1">
 
-코드 내용
+```
+
+
+
+```
 
 </div>
 </details>
