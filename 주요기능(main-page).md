@@ -4,22 +4,81 @@
 
 ### 🖥️ Code
 <details>
-<summary>MemberController.java</summary>
+<summary>MainController.java</summary>
 <div markdown="1">
 
 ```java
-    @Slf4j
-    @Controller
-    @RequestMapping("/member")
-    public class MemberController {
+    
+    @PostMapping("/")
+    public String redirectMain(){
+        return "redirect:/";
+    }
 
-    private final MemberService memberService;
-    private final AuthenticationService authenticationService;
-    private final MessageSourceAccessor messageSourceAccessor;
-    private final PasswordEncoder passwordEncoder;
 
-    @Value("${image.image-dir}")
-    private String IMAGE_DIR;
+    /* Header 부분 page 이동 */
+    // 공지사항
+    @GetMapping("/board/notice")
+    public String headerNotice() {
+        return "board/notice";
+    }
+
+    // 펫시터 찾기
+    @GetMapping("/petSitter/search")
+    public String headerPetsitterSearch( Model model) {
+
+       return "petSitter/searchPage";
+    }
+
+    // 펫시터 지원
+    @GetMapping("/petSitterNew/regist")
+    public String headerPetsitterJoin() {
+        return "petSitterNew/petSitterRegist";
+    }
+
+    // 고객센터
+    @GetMapping("/board/info")
+    public String headerInfo() {
+        return "board/info";
+    }
+
+    // 회원가입
+    @GetMapping("/member/join")
+    public String headerMemberJoin() {
+        return "member/join";
+    }
+
+
+    // 로그아웃
+    @GetMapping("/member/logout")
+    public String headerMemberLogout() {
+        return "member/logout";
+    }
+
+    // 관리자
+    @GetMapping("/admin/main")
+    public String headerAdminMain() {
+        return "admin/main";
+    }
+
+
+    /* footer 부분 page 이동 */
+    // 이용약관
+    @GetMapping("/board/terms")
+    public String footerTerms() {
+        return "board/terms";
+    }
+
+    // 개인정보처리방침
+    @GetMapping("/board/policy")
+    public String footerPolicy() {
+        return "board/policy";
+    }
+
+    // 안전보상프로그램
+    @GetMapping("/board/safe")
+    public String footerSafe() {
+        return "board/safe";
+    }
 ```
 
 </div>
