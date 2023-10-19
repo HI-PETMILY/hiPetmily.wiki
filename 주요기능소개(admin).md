@@ -502,20 +502,6 @@ public class AdminService {
 </div>
 </details>
 <details>
-<summary>Admin.java</summary>
-<div markdown="1">
-
-```java
-    @Transactional
-    public void deleteMemebr() {  //회원 삭제
-
-        adminMapper.deleteMember();
-    }
-```
-
-</div>
-</details>
-<details>
 <summary>AdminService.java</summary>
 <div markdown="1">
 
