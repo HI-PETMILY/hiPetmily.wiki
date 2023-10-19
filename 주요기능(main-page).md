@@ -407,23 +407,362 @@ let loopInterval = setInterval(() => {
 <summary>이미지</summary>
 <div markdown="1">
 
-이미지 넣으세요
+![image 48](https://github.com/HI-PETMILY/hiPetmily/assets/23203621/144ee2f4-9b24-40c6-8dfb-dbdd7bd93af2)
 
 </div>
 </details>
 
 ***
 
-### ☑️ .....
-- 설명
+### ☑️ 세션에 따라 Header 버튼 변경
+- 메인페이지에서는 black버전 사용, 나머지 페이지는 white버전 사용
+- 관리자, 펫시터, 일반회원 각 로그인에 따라 보여지는 버튼 변경
 
 ### 🖥️ Code
+<details>
+<summary>header_black.html, header_white.html</summary>
+<div markdown="1">
+
+```html
+
+<div class="header_right">
+        <ul>
+
+            <th:block sec:authorize="isAnonymous()">
+            <li id="headerJoin" class="headerJoin">
+                <div class="header_right_img">
+                    <img src="/static_Image/common/main/add_user_wh.png" id="headerJoinImg" alt="회원가입" >
+                </div>
+            </li>
+            <li id="headerLogin" class="headerLogin">
+                <div class="header_right_img">
+                    <img src="/static_Image/common/main/login_wh.png" id="headerLoginImg" alt="로그인">
+                </div>
+            </li>
+            </th:block>
+
+            <th:block sec:authorize="isAuthenticated()">
+            <!-- 마이페이지 로그인시 보여지는 버튼 default : hide -->
+            <li id="headerMypage" class="headerMypage">
+                <div class="header_right_img">
+                    <img src="/static_Image/common/main/mypage_wh.png" id="headerMypageImg" alt="마이페이지">
+                </div>
+            </li>
+
+            <!-- 로그아웃 로그인시 보여지는 버튼 default : hide -->
+            <li id="headerLogout" class="headerLogout">
+                <div class="header_right_img">
+                    <img src="/static_Image/common/main/logout_wh.png" id="headerLogoutImg" alt="로그아웃">
+                </div>
+            </li>
+            </th:block>
+
+            <!-- 로그인해서 관리자만 보여지는 버튼 -->
+            <li id="headerAdmin" class="headerAdmin" th:if="${#authorization.expression('hasRole(''ROLE_ADMIN'')')}">
+                <div class="header_right_img">
+                    <a href="admin/main-member">
+                        <img src="/static_Image/common/main/admin_wh.png" id="headerAdminImg" alt="관리자">
+                    </a>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+```
+
+</div>
+</details>
+
+<details>
+<summary>headerFooter.js</summary>
+<div markdown="1">
+
+```js
+
+// 회원가입 버튼
+    if(document.getElementById("headerJoin")) {
+
+        const $headerJoin = document.getElementById("headerJoin");
+        const $headerJoinImg = document.getElementById("headerJoinImg");
+
+        $headerJoin.addEventListener("click", (event) => {
+
+            location.href = "/member/mainRegist";
+        });
+
+        $headerJoin.addEventListener("mouseover", (event) => {
+
+            $headerJoinImg.setAttribute("src","/static_Image/common/main/add_user_bu.png");
+
+            $headerJoinImg.style.width = "62px";
+            $headerJoinImg.style.height = "50px";
+            $headerJoin.style.transform = "scale(1.07)";
+            $headerJoin.style.zIndex = "1";
+            $headerJoin.style.transition = "all 0.1s";
+
+        });
+
+        $headerJoin.addEventListener("mouseleave", (event) => {
+
+            if( classList.contains("white") ) {
+                $headerJoinImg.setAttribute("src","/static_Image/common/main/add_user_bl.png");
+            } else {
+                $headerJoinImg.setAttribute("src","/static_Image/common/main/add_user_wh.png");
+            }
+
+            $headerJoinImg.style.width = "62px";
+            $headerJoinImg.style.height = "52px";
+            $headerJoin.style.transform = "scale(1)";
+            $headerJoin.style.zIndex = "0";
+            $headerJoin.style.transition = "all 0.1s";
+
+        });
+
+    }
+
+    // 로그인 버튼
+    if(document.getElementById("headerLogin")) {
+
+        const $headerLogin = document.getElementById("headerLogin");
+        const $headerLoginImg = document.getElementById("headerLoginImg");
+
+        $headerLogin.addEventListener("click", (event) => {
+
+            location.href = "/member/login";
+        });
+
+        $headerLogin.addEventListener("mouseover", (event) => {
+
+            $headerLoginImg.setAttribute("src","/static_Image/common/main/login_bu.png");
+
+            $headerLoginImg.style.width = "62px";
+            $headerLoginImg.style.height = "50px";
+            $headerLogin.style.transform = "scale(1.07)";
+            $headerLogin.style.zIndex = "1";
+            $headerLogin.style.transition = "all 0.1s";
+
+        });
+
+        $headerLogin.addEventListener("mouseleave", (event) => {
+
+            if( classList.contains("white") ) {
+                $headerLoginImg.setAttribute("src","/static_Image/common/main/login_bl.png");
+            } else {
+                $headerLoginImg.setAttribute("src","/static_Image/common/main/login_wh.png");
+            }
+
+            $headerLoginImg.style.width = "62px";
+            $headerLoginImg.style.height = "50px";
+            $headerLogin.style.transform = "scale(1)";
+            $headerLogin.style.zIndex = "0";
+            $headerLogin.style.transition = "all 0.1s";
+        });
+
+    }
+
+    // 마이페이지 버튼
+    if(document.getElementById("headerMypage")) {
+
+        const $headerMypage = document.getElementById("headerMypage");
+        const $headerMypageImg = document.getElementById("headerMypageImg");
+
+        $headerMypage.addEventListener("click", (event) => {
+
+            location.href = "/member/mypage";
+        });
+
+        $headerMypage.addEventListener("mouseover", (event) => {
+
+            $headerMypageImg.setAttribute("src","/static_Image/common/main/mypage_bu.png");
+
+            $headerMypageImg.style.width = "62px";
+            $headerMypageImg.style.height = "50px";
+            $headerMypage.style.transform = "scale(1.07)";
+            $headerMypage.style.zIndex = "1";
+            $headerMypage.style.transition = "all 0.1s";
+
+        });
+
+        $headerMypage.addEventListener("mouseleave", (event) => {
+
+            if( classList.contains("white") ) {
+                $headerMypageImg.setAttribute("src","/static_Image/common/main/mypage_bl.png");
+            } else {
+                $headerMypageImg.setAttribute("src","/static_Image/common/main/mypage_wh.png");
+            }
+
+            $headerMypageImg.style.width = "62px";
+            $headerMypageImg.style.height = "50px";
+            $headerMypage.style.transform = "scale(1)";
+            $headerMypage.style.zIndex = "0";
+            $headerMypage.style.transition = "all 0.1s";
+        });
+
+    }
+
+    // 로그아웃 버튼
+    if(document.getElementById("headerLogout")) {
+
+        const $headerLogout = document.getElementById("headerLogout");
+        const $headerLogoutImg = document.getElementById("headerLogoutImg");
+
+        $headerLogout.addEventListener("click", (event) => {
+
+            location.href = "/member/logout";
+        });
+
+        $headerLogout.addEventListener("mouseover", (event) => {
+
+            $headerLogoutImg.setAttribute("src","/static_Image/common/main/logout_bu.png");
+
+            $headerLogoutImg.style.width = "62px";
+            $headerLogoutImg.style.height = "50px";
+            $headerLogout.style.transform = "scale(1.07)";
+            $headerLogout.style.zIndex = "1";
+            $headerLogout.style.transition = "all 0.1s";
+
+        });
+
+        $headerLogout.addEventListener("mouseleave", (event) => {
+
+            if( classList.contains("white") ) {
+                $headerLogoutImg.setAttribute("src","/static_Image/common/main/logout_bl.png");
+            } else {
+                $headerLogoutImg.setAttribute("src","/static_Image/common/main/logout_wh.png");
+            }
+
+            $headerLogoutImg.style.width = "62px";
+            $headerLogoutImg.style.height = "50px";
+            $headerLogout.style.transform = "scale(1)";
+            $headerLogout.style.zIndex = "0";
+            $headerLogout.style.transition = "all 0.1s";
+        });
+
+    }
+
+    // 관리자 버튼
+    if(document.getElementById("headerAdmin")) {
+
+        const $headerAdmin = document.getElementById("headerAdmin");
+        const $headerAdminImg = document.getElementById("headerAdminImg");
+
+        $headerAdmin.addEventListener("click", (event) => {
+
+            location.href = "/";    // 추후 연결
+        });
+
+        $headerAdmin.addEventListener("mouseover", (event) => {
+
+            $headerAdminImg.setAttribute("src","/static_Image/common/main/admin_bu.png");
+            $headerAdminImg.style.width = "62px";
+            $headerAdminImg.style.height = "50px";
+            $headerAdmin.style.transform = "scale(1.07)";
+            $headerAdmin.style.zIndex = "1";
+            $headerAdmin.style.transition = "all 0.1s";
+        });
+
+        $headerAdmin.addEventListener("mouseleave", (event) => {
+
+            if( classList.contains("white") ) {
+                $headerAdminImg.setAttribute("src","/static_Image/common/main/admin_bl.png");
+            } else {
+                $headerAdminImg.setAttribute("src","/static_Image/common/main/admin_wh.png");
+            }
+
+            $headerAdminImg.style.width = "62px";
+            $headerAdminImg.style.height = "50px";
+            $headerAdmin.style.transform = "scale(1)";
+            $headerAdmin.style.zIndex = "0";
+            $headerAdmin.style.transition = "all 0.1s";
+        });
+
+    }
+
+```
+
+</div>
+</details>
+
+### 🎞️ View
 <details>
 <summary>이미지</summary>
 <div markdown="1">
 
+
+![main 헤더버튼1](https://github.com/HI-PETMILY/hiPetmily/assets/23203621/d5c6db02-ab24-41ae-a49f-926ee2a625f3)
+
+![main 헤더버튼2](https://github.com/HI-PETMILY/hiPetmily/assets/23203621/220dc577-1ffa-4478-b957-487785c00024)
+
+![main 헤더버튼3](https://github.com/HI-PETMILY/hiPetmily/assets/23203621/f1065853-d2d2-41a3-848c-47b1411f08b6)
+
+![main 헤더버튼4](https://github.com/HI-PETMILY/hiPetmily/assets/23203621/7ad6131f-62de-4a0c-bf2d-ea04d4045506)
+
+![main 헤더버튼5](https://github.com/HI-PETMILY/hiPetmily/assets/23203621/67b05cc3-a980-4747-9aab-a335917c9d15)
+
+![main 헤더버튼6](https://github.com/HI-PETMILY/hiPetmily/assets/23203621/af93318b-40f9-4146-bf76-bffe15d269e6)
+
+
+</div>
+</details>
+
+### ☑️ 최신 리뷰 3개 조회
+- 사용완료 회원이 작성한 최신 리뷰 3가지 조회
+
+### 🖥️ Code
+<details>
+<summary>mainPage.html</summary>
+<div markdown="1">
+
+```html
+
+<div class="container_item_review">
+
+                <th:block th:if="${ !reviewList.isEmpty() }">
+                    <div class="review_item" th:each="index : ${ #numbers.sequence(0, 2) }">
+                        <div class="review_item_img">
+                            <img th:src="'/static_Image/common/main/mainReview' + ${index} +'.jpg'" alt="반려견사진1">
+                        </div>
+                        <div class="review_item_title">
+                            <div class="review_item_name"><span th:text="${ reviewList.get(index).getMember().getNickName()} + ' '"></span>님</div>
+                            <div class="review_star_img">
+                                <img th:each="index : ${ #numbers.sequence(1, reviewList.get(index).revScore) }" src="/static_Image/petSitter/star_1.png" alt="후기별">
+                            </div>
+                        </div>
+                        <p class="review_item_content" th:text="${ reviewList.get(index).getRevContent() }"></p>
+                        <div class="review_item_btnDiv">
+                            <div class="review_all_btn">
+                                <a th:href="'/petSitterNew/petSitterProfile?petMemberNo=' + ${ reviewList.get(index).getPetMemberNo()} + '#reviewPoint'">자세히 보기 ></a>
+                            </div>
+                        </div>
+                    </div>
+                </th:block>
+
+            </div>
+
+
 ```
 
+</div>
+</details>
+
+<details>
+<summary>MainController.java</summary>
+<div markdown="1">
+
+```java
+
+@GetMapping(value = {"/", "/main"})
+    public String defaultLocation(Model model) {
+
+        // mainpage review
+        List<SitterReviewDTO> reviewList = mainService.selectAllReviews();
+
+        log.info("-- reviewList : {}", reviewList);
+
+        model.addAttribute("reviewList", reviewList );
+
+        return "/main/mainPage";
+    }
 
 
 ```
@@ -436,7 +775,7 @@ let loopInterval = setInterval(() => {
 <summary>이미지</summary>
 <div markdown="1">
 
-이미지 넣으세요
+![main리뷰](https://github.com/HI-PETMILY/hiPetmily/assets/23203621/2614fea8-b44f-4a4c-a9d8-bb7fa550b098)
 
 </div>
 </details>
