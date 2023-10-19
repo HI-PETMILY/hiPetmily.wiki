@@ -84,7 +84,7 @@
 </div>
 </details>
 <details>
-<summary>MainController.java</summary>
+<summary>mainPage.js</summary>
 <div markdown="1">
 
 ```js
@@ -162,15 +162,32 @@ if(document.getElementById("review_detail_button")) {
 
 ***
 
-### ☑️ MyPage(회원 정보 수정)
-- 설명
+### ☑️ 배너 슬라이드
+- 3가지 배너 사진이 5초마다 슬라이드됨
+- 중앙 하단 버튼과 좌우 버튼 클릭시 해당 이미지로 변경
 
 ### 🖥️ Code
 <details>
-<summary>이미지</summary>
+<summary>mainPage.html</summary>
 <div markdown="1">
 
-코드 내용
+<div class="slide slide_wrap">
+        <div class="slide_banner banner1">
+            <img src="/static_Image/common/main/banner1.png" alt="메인배너1">
+        </div>
+        <div class="slide_banner banner2">
+            <img src="/static_Image/common/main/banner2.png" alt="메인배너2">
+        </div>
+        <div class="slide_banner banner3">
+            <img src="/static_Image/common/main/banner3.png" alt="메인배너3">
+        </div>
+        <div class="slide_prev_button slide_button"><</div>
+        <div class="slide_next_button slide_button">></div>
+        <ul class="slide_pagination"></ul>
+    </div>
+</div>
+
+```
 
 </div>
 </details>
