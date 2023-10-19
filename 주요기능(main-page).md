@@ -154,16 +154,12 @@ if(document.getElementById("review_detail_button")) {
 
 ### 🎞️ View
 <details>
-<summary>mainPage.js</summary>
+<summary>이미지</summary>
 <div markdown="1">
-
-```
 
 ![main헤더](https://github.com/HI-PETMILY/hiPetmily/assets/23203621/e9708722-dbfa-4afc-a1f8-52f2df213aae)
 ![main중간](https://github.com/HI-PETMILY/hiPetmily/assets/23203621/75afed01-04bb-4150-ab0c-f800429456f2)
 ![main푸터](https://github.com/HI-PETMILY/hiPetmily/assets/23203621/c1600c93-dbfe-46b0-ae83-b9cf91225151)
-  
-```
 
 </div>
 </details>
