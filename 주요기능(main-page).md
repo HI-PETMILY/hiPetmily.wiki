@@ -705,6 +705,8 @@ let loopInterval = setInterval(() => {
 </div>
 </details>
 
+***
+
 ### ☑️ 최신 리뷰 3개 조회
 - 사용완료 회원이 작성한 최신 리뷰 3가지 조회
 
