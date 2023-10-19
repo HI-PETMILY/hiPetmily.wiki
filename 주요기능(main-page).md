@@ -171,6 +171,8 @@ if(document.getElementById("review_detail_button")) {
 <summary>mainPage.html</summary>
 <div markdown="1">
 
+```
+
 <div class="slide slide_wrap">
         <div class="slide_banner banner1">
             <img src="/static_Image/common/main/banner1.png" alt="메인배너1">
