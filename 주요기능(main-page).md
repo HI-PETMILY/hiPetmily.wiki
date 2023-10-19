@@ -82,80 +82,71 @@
 ```
 
 </div>
+</details>
+<details>
+<summary>MainController.java</summary>
 <div markdown="1">
 
-```java
+```js
     
-    @PostMapping("/")
-    public String redirectMain(){
-        return "redirect:/";
-    }
+// 컨테이너 펫시터 찾기 버튼
+if(document.getElementById("detail_button_search")) {
+
+    const $detail_button_search = document.getElementById("detail_button_search");
+
+    $detail_button_search.addEventListener("click", (event) => {
+
+        location.href = "/petSitter/searchPage";
+    });
+}
+
+// 컨테이너 펫시터 지원 버튼(로그인 전)
+if(document.getElementById("detail_button_apply1")) {
+
+    const $detail_button_apply = document.getElementById("detail_button_apply1");
+
+    $detail_button_apply.addEventListener("click", (event) => {
+
+        alert("비회원은 회원가입부터 해주세요.\n회원일 경우 로그인하고 다시 눌러주세요.");
+
+        location.href = "/member/mainRegist";
+    });
+}
+
+// 컨테이너 펫시터 지원 버튼(로그인상태)
+if(document.getElementById("detail_button_apply2")) {
+
+    const $detail_button_apply = document.getElementById("detail_button_apply2");
+
+    $detail_button_apply.addEventListener("click", (event) => {
+
+        location.href = "/petSitterNew/regist";
+    });
+}
+
+// 컨테이너 이용 프로세스 버튼
+if(document.getElementById("detail_button_terms")) {
+
+    const $detail_button_terms = document.getElementById("detail_button_terms");
+
+    $detail_button_terms.addEventListener("click", (event) => {
+
+        location.href = "/board/usingprocess";        // 추후 연결
+    });
+}
 
 
-    /* Header 부분 page 이동 */
-    // 공지사항
-    @GetMapping("/board/notice")
-    public String headerNotice() {
-        return "board/notice";
-    }
+// 후기 더보기 버튼
+if(document.getElementById("review_detail_button")) {
 
-    // 펫시터 찾기
-    @GetMapping("/petSitter/search")
-    public String headerPetsitterSearch( Model model) {
+    const $review_detail_button = document.getElementById("review_detail_button");
 
-       return "petSitter/searchPage";
-    }
+    $review_detail_button.addEventListener("click", (event) => {
 
-    // 펫시터 지원
-    @GetMapping("/petSitterNew/regist")
-    public String headerPetsitterJoin() {
-        return "petSitterNew/petSitterRegist";
-    }
-
-    // 고객센터
-    @GetMapping("/board/info")
-    public String headerInfo() {
-        return "board/info";
-    }
-
-    // 회원가입
-    @GetMapping("/member/join")
-    public String headerMemberJoin() {
-        return "member/join";
-    }
-
-
-    // 로그아웃
-    @GetMapping("/member/logout")
-    public String headerMemberLogout() {
-        return "member/logout";
-    }
-
-    // 관리자
-    @GetMapping("/admin/main")
-    public String headerAdminMain() {
-        return "admin/main";
-    }
-
-
-    /* footer 부분 page 이동 */
-    // 이용약관
-    @GetMapping("/board/terms")
-    public String footerTerms() {
-        return "board/terms";
-    }
-
-    // 개인정보처리방침
-    @GetMapping("/board/policy")
-    public String footerPolicy() {
-        return "board/policy";
-    }
-
-    // 안전보상프로그램
-    @GetMapping("/board/safe")
-    public String footerSafe() {
-        return "board/safe";
-    }
+        location.href = "/";        // 추후 연결
+    });
+}
+  
 ```
 
 </div>
