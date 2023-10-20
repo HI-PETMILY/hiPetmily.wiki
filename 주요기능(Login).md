@@ -83,7 +83,7 @@ public interface MemberMapper {
 ***
 
 ### ☑️ ID찾기
-- 설명
+- 가입 시 입력한 회원의 이름과 휴대폰 번호를 저장된 정보와 일치하는 회원의 아이디를 조회
 
 ### 🖥️ Code
 <details>
@@ -123,11 +123,55 @@ public interface MemberMapper {
 ***
 
 ### ☑️ 임시 비밀번호 발급
-- 설명
+- 회원의 이름과 아이디(이메일)을 입력받아 정보와 일치하는 회원의 비밀번호를 임의로 생성된 임시 비밀번호로 업데이트 후 회원에게 화면으로 보여줌
 
 ### 🖥️ Code
 <details>
 <summary>MemberController.java</summary>
+<div markdown="1">
+
+```
+     @PostMapping("/find_pwd")
+    public String findPwdCheck(Model model, @RequestParam String memberName,
+                               @RequestParam String memberId, MemberDTO dto) {
+
+        try {
+            dto.setMemberId(memberId);
+            dto.setMemberName(memberName);
+            int search = memberService.pwdCheck(dto);
+
+            if (search == 0) {
+                model.addAttribute("message", "입력 정보가 잘못되었습니다. 다시 입력해주세요.");
+            }
+
+            char[] charSet = new char[]{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F',
+                    'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
+
+            String tempPwd = "";
+            int idx = 0;
+            for (int i = 0; i < 10; i++) {
+                idx = (int) (charSet.length * Math.random());
+                tempPwd += charSet[idx];
+            }
+
+            dto.setMemberPwd(tempPwd);
+            memberService.pwdUpdate(dto);
+            model.addAttribute("tempPwd", tempPwd);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            model.addAttribute("message", "오류가 발생했습니다.");
+        }
+        return "member/find_pwd_result";
+    }
+```
+
+
+</div>
+</details>
+
+<details>
+<summary>MemberService.java</summary>
 <div markdown="1">
 
 ```
