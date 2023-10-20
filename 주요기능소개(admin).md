@@ -230,14 +230,16 @@ public class AdminService {
 <details>
 <summary>이미지</summary>
 <div markdown="1">
-이미지
+
+![image](https://github.com/HI-PETMILY/hiPetmily/assets/138549516/67404361-a299-4319-be00-6528dfe57be7)
+
 </div>
 </details>
 
 ***
 
 ### ☑️ 회원 정보 수정
-- 회원의 상세정보에 가입시 생성되는 Session 정보를 토대로 회원 상세 정보를 가져옴
+- 회원의 상세 정보에 가입 시, 생성되는 Session 정보를 토대로 회원 상세 정보를 가져옴
 - 등급과 관리자가 주는 경고, 적릭금을 제외하고 나머지 기본 정보는 수정 불가능
 - 테이블 두개를 조인해야 해서 update할때는 xml을 나눠 썼음
 
@@ -319,7 +321,7 @@ public class AdminService {
 <summary>이미지</summary>
 <div markdown="1">
 
-이미지 넣으세요
+![image](https://github.com/HI-PETMILY/hiPetmily/assets/138549516/4cabaa97-8620-4b56-bc28-d7a32a498580)
 
 </div>
 </details>
@@ -469,7 +471,7 @@ public class AdminService {
 <summary>이미지</summary>
 <div markdown="1">
 
-이미지 넣으세요
+![image](https://github.com/HI-PETMILY/hiPetmily/assets/138549516/a9a7e348-42d1-4dc6-a47d-a60e360cfbbe)
 
 </div>
 </details>
@@ -477,7 +479,8 @@ public class AdminService {
 ***
 
 ### ☑️ 회원 삭제
-- 회원이 탈퇴하면 탈퇴날짜를 기점으로 180일(6개월)뒤 관리자 페이지에서 회원 데이터가 자동 삭제됨
+- (1)회원이 탈퇴하면 탈퇴날짜를 기점으로 180일(6개월)뒤 관리자 페이지에서 회원 데이터가 자동 삭제됨
+- (2)탈퇴한 회원을 삭제할 수 있다.
 
 ### 🖥️ Code
 <details>
@@ -485,7 +488,7 @@ public class AdminService {
 <div markdown="1">
 
 ```java
-@GetMapping("/management")
+@GetMapping("/management") //자동 삭제//
     public String getPetSitterList(@RequestParam(defaultValue = "1") int page,
                                    @RequestParam(required = false) String searchCondition,
                                    @RequestParam(required = false) String searchValue,
@@ -516,7 +519,7 @@ public class AdminService {
 </div>
 </details>
 <details>
-<summary>AdminService.java</summary>
+<summary>AdminMapper.xml</summary>
 <div markdown="1">
 
 ```xml
@@ -528,6 +531,58 @@ public class AdminService {
     </delete>
 
 ```
+
+</div>
+</details>
+<details>
+<summary>AdminController.java</summary>
+<div markdown="1">
+
+```java
+    @GetMapping("/ban-member") //회원 수동 삭제
+    public String banMember(@RequestParam("id") int id) {
+        adminService.banMember(id);
+
+        return "admin/member/ban-member";
+    }
+```
+
+</div>
+</details>
+<details>
+<summary>AdminService.java</summary>
+<div markdown="1">
+
+```java
+    public void banMember(int id) { //수동 삭제
+
+        adminMapper.banMember(id);
+    }
+```
+
+</div>
+</details>
+<details>
+<summary>AdminMapper.xml</summary>
+<div markdown="1">
+
+```xml
+   <!--     회원 수동 삭제-->
+    <delete id="banMember">
+        DELETE FROM TBL_MEMBER
+        WHERE MEMBER_NO = #{id}
+    </delete>
+```
+
+</div>
+</details>
+
+### 🎞️ View
+<details>
+<summary>이미지</summary>
+<div markdown="1">
+
+![image](https://github.com/HI-PETMILY/hiPetmily/assets/138549516/bfd60f5d-ba4a-473c-ad1e-7e878a443b06)
 
 </div>
 </details>
